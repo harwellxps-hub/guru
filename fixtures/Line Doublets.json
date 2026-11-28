@@ -1,0 +1,44 @@
+[
+ {
+  "id": "recYNedoj16Rlo7UR",
+  "fields": {
+   "Line": "Ti 2p",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Row type": "Value",
+   "Context": "metal",
+   "Separation / eV": 6.1,
+   "Order": 10,
+   "Publish Check": "Published"
+  }
+ },
+ {
+  "id": "recHt6VlSltzJBvkw",
+  "fields": {
+   "Line": "Ti 2p",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Row type": "Value",
+   "Context": "nitride",
+   "Separation / eV": 6,
+   "Order": 20,
+   "Publish Check": "Published"
+  }
+ },
+ {
+  "id": "recR7xpym9hQFwOhO",
+  "fields": {
+   "Line": "Ti 2p",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Row type": "Value",
+   "Context": "oxide",
+   "Separation / eV": 5.7,
+   "Order": 30,
+   "Publish Check": "Published"
+  }
+ }
+]

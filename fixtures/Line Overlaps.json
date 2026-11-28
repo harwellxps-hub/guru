@@ -1,0 +1,86 @@
+[
+ {
+  "id": "rec4Fhj3Po8wizePr",
+  "fields": {
+   "Overlapping line": "Ru 3p",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Region": "Ti 2p",
+   "Row type": "Value",
+   "Overlap kind": "Core level",
+   "Order": 11,
+   "Publish Check": "Published"
+  }
+ },
+ {
+  "id": "recWqhVTnMS2RmShV",
+  "fields": {
+   "Overlapping line": "Ta 4p",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Region": "Ti 2p",
+   "Row type": "Value",
+   "Overlap kind": "Core level",
+   "Order": 12,
+   "Publish Check": "Published"
+  }
+ },
+ {
+  "id": "reckXTYaVOk8maz4r",
+  "fields": {
+   "Overlapping line": "In 3d",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Region": "Ti 2p",
+   "Row type": "Value",
+   "Overlap kind": "Core level",
+   "Order": 13,
+   "Publish Check": "Published"
+  }
+ },
+ {
+  "id": "recBnU7oYYmN4YOPx",
+  "fields": {
+   "Overlapping line": "Er 4s",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Region": "Ti 2p",
+   "Row type": "Value",
+   "Overlap kind": "Core level",
+   "Order": 14,
+   "Publish Check": "Published"
+  }
+ },
+ {
+  "id": "rect6qztyuvSUfx1u",
+  "fields": {
+   "Overlapping line": "Os 4p",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Region": "Ti 2p",
+   "Row type": "Value",
+   "Overlap kind": "Core level",
+   "Order": 15,
+   "Publish Check": "Published"
+  }
+ },
+ {
+  "id": "recNks7Of2RFJ2U47",
+  "fields": {
+   "Overlapping line": "Bi 4d",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Region": "Ti 2p",
+   "Row type": "Value",
+   "Overlap kind": "Core level",
+   "Order": 16,
+   "Publish Check": "Published"
+  }
+ }
+]

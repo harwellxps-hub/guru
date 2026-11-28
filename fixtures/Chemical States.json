@@ -1,0 +1,20 @@
+[
+ {
+  "id": "recFsOieBIlntQDFp",
+  "fields": {
+   "Name": "Ti 2p3/2 — Ti Metal",
+   "Slug": "ti-2p3-2-ti-metal",
+   "Core Level": "2p3/2",
+   "Oxidation State": "0",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "N": 1,
+   "BE Display": "454 eV",
+   "Aligned BE Display": "454 eV",
+   "Aligned N": 1,
+   "Calibrations Used": "Au 4f",
+   "Show on website": true
+  }
+ }
+]

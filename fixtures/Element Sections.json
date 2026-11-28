@@ -1,0 +1,41 @@
+[
+ {
+  "id": "recVEWtS68G0DAkY7",
+  "fields": {
+   "Title": "Theory and background",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Section type": "Theory and Background",
+   "Order": 10,
+   "Publish Check": "Published",
+   "Body HTML": "<p>XPS of titanium is typically performed on the 2p region. Unlike later first row TMs Ti 2p does not undergo multiplet splittings in it’s compounds, due to a lack of unpaired d-electrons. Ti 2p does, however, feature asymmetric peak broadening due to a&nbsp;<a href=\"https://www.harwellxps.guru/xpskb/coster-kronig-peak-broadening/\">Coster-Kronig</a>&nbsp;transition and so care should be taken when peak fitting. The Ti 2p<sub>1/2</sub>&nbsp;may be fit with a FWHM wider than that of the Ti 2p<sub>3/2</sub>.</p>\n<p>Ti 2p peaks are mostly uncomplicated doublets (Figure 1) with a separation of around 6 eV (see table 1).</p>\n<p><span style=\"font-size: 16px;\">The exception to this is titanium nitride (TiN) which exhibits a complex structure including shake-up peaks, bulk and surface plasmons.</span><sup>(2)</sup></p>"
+  }
+ },
+ {
+  "id": "recYyvmV1ZXOdlfQu",
+  "fields": {
+   "Title": "Data analysis guidance",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Section type": "Data Analysis Guidance",
+   "Order": 20,
+   "Publish Check": "Published",
+   "Body HTML": "<p>Calculations confirm there is some <strong>multiplet structure associated with Ti(II) and Ti(III) free ions</strong>, though this may not be well resolved in XPS spectra.</p>\n<p>The sources do not specifically discuss shake-up satellites in titanium spectra, but it is mentioned that shake-up structure can complicate the interpretation of transition metal 2p spectra.(6)</p>"
+  }
+ },
+ {
+  "id": "rec2erAfoE8ctWlaL",
+  "fields": {
+   "Title": "Experimental advice",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Section type": "Experimental Advice",
+   "Order": 30,
+   "Publish Check": "Published",
+   "Body HTML": "<p>TiO<sub>2</sub>&nbsp;is readily reduced by Ar<sup>+</sup>&nbsp;sputtering, forming suboxides.</p>"
+  }
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "id": "recrZ6vqZkTV71gOP",
+  "fields": {
+   "Name": "Ti — Ti Metal",
+   "Binding Energy / eV": "454",
+   "BE Numeric / eV": 454,
+   "Calibration Line": "Au 4f7/2",
+   "Calibration Value / eV": 84,
+   "Charge Reference": "Au 4f (84 eV)",
+   "Reference URL": "https://web.archive.org/web/20220517145651/https://www.sciencedirect.com/science/article/pii/0368204889850182",
+   "Ref Number": "3",
+   "Chemical State": [
+    "recFsOieBIlntQDFp"
+   ],
+   "Calibration Type": "Au 4f",
+   "Data Source": "Literature",
+   "Provenance Status": "Parsed from KB page",
+   "BE (aligned) / eV": 454
+  }
+ }
+]

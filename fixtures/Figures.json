@@ -1,0 +1,81 @@
+[
+ {
+  "id": "recDo0d6iHfzDPs1z",
+  "fields": {
+   "Name": "Titanium — Experimental Advice 6",
+   "Section": "Experimental Advice",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Caption": "TiO2 etching showing formation of reduced species"
+  }
+ },
+ {
+  "id": "recRHTFPCTOP8dqi9",
+  "fields": {
+   "Name": "Titanium — Data Analysis Guidance 7",
+   "Section": "Data Analysis Guidance",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Caption": "Figure 2: Ti 2p spectra recorded from Anatase TiO2.(3)"
+  }
+ },
+ {
+  "id": "recjvNELEyIOLaMbC",
+  "fields": {
+   "Name": "Titanium — Theory and Background 5",
+   "Section": "Theory and Background",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Caption": "P-25 TiO2 Ti 2p XP spectrum",
+   "Alt Text": "TiO2 XPS spectrum"
+  }
+ },
+ {
+  "id": "recrGgjYA28XsIA3X",
+  "fields": {
+   "Name": "Titanium — Common Overlaps 4",
+   "Section": "Common Overlaps",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Caption": "Ti metal by XPS - Ti 2p peaks with overlap markers",
+   "Alt Text": "Ti metal by XPS - Ti 2p peaks with overlap markers"
+  }
+ },
+ {
+  "id": "recrss1y4VIkkULvh",
+  "fields": {
+   "Name": "Titanium — Doublet Separations 3",
+   "Section": "Doublet Separations",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Caption": "XPS of Ti 2p with doublet separation"
+  }
+ },
+ {
+  "id": "rectPARcEqBimrQfi",
+  "fields": {
+   "Name": "Titanium — Header 1",
+   "Section": "Header",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ]
+  }
+ },
+ {
+  "id": "recvVUFauVsdc9U6y",
+  "fields": {
+   "Name": "Titanium — Orbitals and Energies 2",
+   "Section": "Orbitals and Energies",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Caption": "TiO2 by XPS - Survey spectrum with peak markers",
+   "Alt Text": "TiO2 by XPS - Survey spectrum with peak markers"
+  }
+ }
+]

@@ -1,0 +1,88 @@
+[
+ {
+  "id": "rec32ltkwYvVrfYVn",
+  "fields": {
+   "Line": "Ti 2p",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Kind": "Core level",
+   "Row type": "Value",
+   "Energy / eV": 454,
+   "Energy scale": "Binding energy",
+   "Approximate": true,
+   "Primary line": true,
+   "Order": 10,
+   "Publish Check": "Published",
+   "Source text": "Ti 2p ≈ 454 eV"
+  }
+ },
+ {
+  "id": "recVhWcp2s6AQLwYu",
+  "fields": {
+   "Line": "Ti LMM",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Kind": "Auger",
+   "Row type": "Value",
+   "Energy / eV": 410,
+   "Energy scale": "Kinetic energy",
+   "Approximate": true,
+   "Order": 10,
+   "Publish Check": "Published",
+   "Source text": "Ti LMM ≈ 410 eV"
+  }
+ },
+ {
+  "id": "rec5QLjAhZAU9DaWv",
+  "fields": {
+   "Line": "Ti 2s",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Kind": "Core level",
+   "Row type": "Value",
+   "Energy / eV": 566,
+   "Energy scale": "Binding energy",
+   "Approximate": true,
+   "Order": 20,
+   "Publish Check": "Published",
+   "Source text": "Ti 2s ≈ 566 eV"
+  }
+ },
+ {
+  "id": "recnfLUOI85RKp8US",
+  "fields": {
+   "Line": "Ti 3s",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Kind": "Core level",
+   "Row type": "Value",
+   "Energy / eV": 59,
+   "Energy scale": "Binding energy",
+   "Approximate": true,
+   "Order": 30,
+   "Publish Check": "Published",
+   "Source text": "Ti 3s ≈ 59 eV"
+  }
+ },
+ {
+  "id": "rec0BrOQL5k6F1CUm",
+  "fields": {
+   "Line": "Ti 3p",
+   "Element": [
+    "recjKyiIKi8SY3Jmg"
+   ],
+   "Kind": "Core level",
+   "Row type": "Value",
+   "Energy / eV": 34,
+   "Energy scale": "Binding energy",
+   "Approximate": true,
+   "Order": 40,
+   "Publish Check": "Published",
+   "Source text": "Ti 3p ≈ 34 eV"
+  }
+ }
+]
