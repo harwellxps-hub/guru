@@ -288,9 +288,11 @@ class Site:
             "<figcaption>%s</figcaption>" % esc(caption) if caption else "")
 
     # -- page shell
-    def page(self, rel_path, depth, title, description, body, lastmod=None, jsonld=None):
+    def page(self, rel_path, depth, title, description, body, lastmod=None, jsonld=None, listed=True):
+        """Write one page. depth < 0 means "use absolute links" (the 404 page, which is served
+        at any depth). listed=False keeps the page out of the sitemap and marks it noindex."""
         url = self.site_url + "/" + rel_path.replace("index.html", "")
-        root = "../" * depth
+        root = "../" * depth if depth >= 0 else self.site_url + "/"
         ld = ('<script type="application/ld+json">%s</script>' % json.dumps(jsonld, ensure_ascii=False)
               ) if jsonld else ""
         doc = """<!doctype html>
@@ -303,8 +305,8 @@ class Site:
 <meta property="og:url" content="%(url)s"><meta property="og:type" content="article">
 <style>%(css)s</style>%(ld)s
 </head><body>
-<header class="top"><div class="in"><a class="brand" href="%(root)sindex.html">HarwellXPS <span>Guru</span></a>
-<nav><a href="%(root)sxpskb/index.html">Elements</a><a href="%(root)sknowledge-base/index.html">Knowledge base</a><a href="%(softr)s/">Interactive site</a></nav></div></header>
+<header class="top"><div class="in"><a class="brand" href="%(home)s">HarwellXPS <span>Guru</span></a>
+<nav><a href="%(root)sxpskb/">Elements</a><a href="%(root)sknowledge-base/">Knowledge base</a><a href="%(softr)s/">Interactive site</a></nav></div></header>
 <main class="in">
 %(body)s
 </main>
@@ -315,13 +317,14 @@ class Site:
 </div></footer>
 </body></html>
 """ % {"title": esc(title), "desc": esc(description), "url": esc(url), "css": CSS, "ld": ld,
-       "root": root, "softr": SOFTR,
-       "robots": '\n<meta name="robots" content="noindex">' if self.preview else "", "portal": PORTAL, "org": esc(ORG_SENTENCE),
+       "root": root, "home": root or "./", "softr": SOFTR,
+       "robots": '\n<meta name="robots" content="noindex">' if (self.preview or not listed) else "", "portal": PORTAL, "org": esc(ORG_SENTENCE),
        "body": body, "gen": nice_date(self.now.isoformat())}
         target = self.out / rel_path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(doc, encoding="utf-8")
-        self.pages.append((url, (lastmod or self.now.isoformat())[:10]))
+        if listed:
+            self.pages.append((url, (lastmod or self.now.isoformat())[:10]))
 
     # -- element pages
     def line_text(self, row, with_scale=False):
@@ -365,7 +368,7 @@ class Site:
 
         primary = next((r for r in core if f(r, "Primary line") and f(r, "Row type") != "Statement"), None)
         group = as_text(f(el, "Group"))
-        b = ['<p class="crumb"><a href="../index.html">XPS element library</a> / %s</p>' % esc(name)]
+        b = ['<p class="crumb"><a href="../">XPS element library</a> / %s</p>' % esc(name)]
         b.append("<h1>%s (%s) XPS reference</h1>" % (esc(name), esc(sym)))
         b.append('<p class="kicker">Element %s%s</p>' % (
             num(f(el, "Atomic Number")), " · " + esc(group) if group else ""))
@@ -501,7 +504,7 @@ class Site:
         sections = [s for s in by_order(linked_to(d["Article Sections"], "Article", aid)) if published(s)]
         figures = linked_to(d["Figures"], "Article", aid)
         refs = linked_to(d["References"], "Article", aid)
-        b = ['<p class="crumb"><a href="../index.html">XPS knowledge base</a> / %s</p>' % esc(title),
+        b = ['<p class="crumb"><a href="../">XPS knowledge base</a> / %s</p>' % esc(title),
              "<h1>%s</h1>" % esc(title),
              '<div class="cta"><p>This is the plain-text version of this article.</p>'
              '<a class="btn" href="%s/knowledge-base">Open the interactive knowledge base</a></div>' % SOFTR]
@@ -538,12 +541,34 @@ class Site:
         self.page("knowledge-base/%s/index.html" % slug, depth, "%s | HarwellXPS Guru" % title, desc,
                   "\n".join(b), revised, ld)
 
+    # -- 404 page and old addresses
+    def not_found_page(self):
+        """GitHub Pages serves 404.html for every unknown path. The old WordPress site kept
+        elements and articles together under /xpskb/<slug>/, so an old article address moved
+        to this host lands here: the script sends it to /knowledge-base/<slug>/. Anything
+        else gets a plain page with the two indexes."""
+        base = urllib.parse.urlparse(self.site_url).path.rstrip("/")
+        script = (
+            "<script>(function(){var A=%s,E=%s,b=%s,p=location.pathname.replace(/\\/+$/,'').split('/'),"
+            "s=(p.pop()||'').toLowerCase();if(s==='index.html')s=(p.pop()||'').toLowerCase();"
+            "var t=A.indexOf(s)>=0?'/knowledge-base/'+s+'/':E.indexOf(s)>=0?'/xpskb/'+s+'/':'';"
+            "if(t&&location.pathname!==b+t)location.replace(b+t+location.hash);})();</script>"
+            % (json.dumps(sorted(self.ar_slugs)), json.dumps(sorted(self.el_slugs)), json.dumps(base)))
+        self.page("404.html", -1, "Page not found | HarwellXPS Guru",
+                  "This address is not part of the HarwellXPS Guru reference pages.",
+                  '<h1>Page not found</h1><p>This address is not part of the HarwellXPS Guru reference pages. '
+                  'Old links to knowledge-base articles are redirected automatically; if you were not redirected, '
+                  'the page may have been renamed.</p><ul class="plain"><li><a href="%s/xpskb/">XPS element '
+                  'reference library</a></li><li><a href="%s/knowledge-base/">XPS knowledge base</a></li>'
+                  '<li><a href="%s/">Interactive site: periodic table and search</a></li></ul>%s'
+                  % (self.site_url, self.site_url, SOFTR, script), listed=False)
+
     # -- index pages and housekeeping
     def build(self):
         primaries = {e["id"]: self.element_page(e) for e in self.elements}
         for a in self.articles:
             self.article_page(a)
-        items = "".join('<li><a href="%s/index.html">%s %s</a>%s</li>' % (
+        items = "".join('<li><a href="%s/">%s %s</a>%s</li>' % (
             esc(f(e, "Slug")), esc(f(e, "Symbol", "")), esc(f(e, "Name")),
             " <span class=\"note\">%s</span>" % esc(f(primaries[e["id"]], "Line")) if primaries[e["id"]] else "")
             for e in self.elements)
@@ -560,17 +585,18 @@ class Site:
                   '<h1>XPS knowledge base</h1><div class="cta"><p>These are plain-text versions of the articles.</p>'
                   '<a class="btn" href="%s/knowledge-base">Open the interactive knowledge base</a></div>'
                   '<ul class="plain">%s</ul>' % (SOFTR, "".join(
-                      '<li><a href="%s/index.html">%s</a></li>' % (esc(f(a, "Slug")), esc(f(a, "Title")))
+                      '<li><a href="%s/">%s</a></li>' % (esc(f(a, "Slug")), esc(f(a, "Title")))
                       for a in self.articles) or "<li>No articles in this build.</li>"))
         self.page("index.html", 0, "HarwellXPS Guru Reference Pages",
                   "Plain-text XPS reference pages from HarwellXPS Guru: element reference data and knowledge-base "
                   "articles from the UK national XPS facility.",
                   '<h1>HarwellXPS Guru reference pages</h1><p>%s</p><p>These pages hold the HarwellXPS Guru '
                   'reference content as plain text. For the periodic table, plots and search, use the '
-                  '<a href="%s/">interactive site</a>.</p><ul class="plain"><li><a href="xpskb/index.html">XPS '
-                  'element reference library</a> (%d elements)</li><li><a href="knowledge-base/index.html">XPS '
+                  '<a href="%s/">interactive site</a>.</p><ul class="plain"><li><a href="xpskb/">XPS '
+                  'element reference library</a> (%d elements)</li><li><a href="knowledge-base/">XPS '
                   'knowledge base</a> (%d articles)</li></ul>' % (
                       esc(ORG_SENTENCE), SOFTR, len(self.elements), len(self.articles)))
+        self.not_found_page()
         urls = "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (esc(u), m) for u, m in sorted(self.pages))
         (self.out / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
